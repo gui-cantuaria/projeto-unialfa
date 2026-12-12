@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biblioteca — Leitores e Empréstimos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Biblioteca</h1>
+      <p>Cadastro de leitores e controle de empréstimos de livros.</p>
+    </div>
+    <button id="alternar-tema" type="button" aria-pressed="false">Tema escuro</button>
+  </header>
+
+  <div class="painel" aria-label="Resumo do sistema">
+    <div class="indicador"><strong id="ind-leitores">–</strong><span>Leitores cadastrados</span></div>
+    <div class="indicador"><strong id="ind-ativos">–</strong><span>Empréstimos ativos</span></div>
+    <div class="indicador atraso"><strong id="ind-atrasados">–</strong><span>Empréstimos atrasados</span></div>
+    <div class="indicador"><strong id="ind-vencendo">–</strong><span>Vencem em até 7 dias</span></div>
+  </div>
+
+  <nav class="abas">
+    <button id="aba-leitores" class="ativa" type="button">Leitores</button>
+    <button id="aba-emprestimos" type="button">Empréstimos</button>
+  </nav>
+
+  <p id="mensagem" role="status"></p>
+
+  <section id="painel-leitores">
+    <form id="form-leitor">
+      <h2 id="título-form-leitor">Novo leitor</h2>
+      <label>Nome completo <input name="nome" required maxlength="120" placeholder="Maria da Silva"></label>
+      <label>CPF <input name="cpf" required inputmode="numeric" placeholder="000.000.000-00"></label>
+      <label>Data de nascimento <input name="data_nascimento" type="date" required></label>
+      <label>Celular <input name="telefone" required inputmode="numeric" placeholder="(62) 99999-0000"></label>
+      <label>E-mail (opcional) <input name="email" type="email" maxlength="160" placeholder="maria@exemplo.com"></label>
+      <label>Cidade <input name="cidade" required maxlength="80" placeholder="Goiânia"></label>
+      <div class="acoes">
+        <button type="submit">Salvar leitor</button>
+        <button type="button" id="cancelar-leitor" hidden>Cancelar edição</button>
+      </div>
+    </form>
+
+    <div class="lista">
+      <div class="ferramentas">
+        <input id="busca-leitores" type="search" placeholder="Buscar por nome ou CPF">
+        <select id="ordenar-leitores" aria-label="Ordenar leitores">
+          <option value="nome">Ordenar: nome</option>
+          <option value="cidade">Ordenar: cidade</option>
+          <option value="criado_em">Ordenar: cadastro</option>
+        </select>
+        <select id="por-pagina-leitores" aria-label="Leitores por página">
+          <option>5</option><option selected>10</option><option>20</option><option>50</option>
+        </select>
+        <a class="botao-link" id="exportar-leitores" href="/api/leitores/exportar">Exportar CSV</a>
+      </div>
+      <div id="tabela-leitores"></div>
+      <div class="paginação">
+        <button id="anterior-leitores" type="button">Anterior</button>
+        <span id="info-leitores"></span>
+        <button id="proxima-leitores" type="button">Próxima</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="painel-emprestimos" hidden>
+    <form id="form-emprestimo">
+      <h2 id="título-form-emprestimo">Novo empréstimo</h2>
+      <label>Leitor <select name="leitor_id" id="select-leitor" required></select></label>
+      <label>Título do livro <input name="título" required maxlength="160" placeholder="Dom Casmurro"></label>
+      <label>Autor <input name="autor" required maxlength="120" placeholder="Machado de Assis"></label>
+      <label>Data de retirada <input name="data_retirada" type="date" required></label>
+      <label>Devolução prevista <input name="data_devolução_prevista" type="date" required></label>
+      <label>Status
+        <select name="status">
+          <option value="emprestado">Emprestado</option>
+          <option value="devolvido">Devolvido</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </label>
+      <label>Observações <textarea name="observações" maxlength="500" rows="3"></textarea></label>
+      <div class="acoes">
+        <button type="submit">Salvar empréstimo</button>
+        <button type="button" id="cancelar-emprestimo" hidden>Cancelar edição</button>
+      </div>
+    </form>
+
+    <div class="lista">
+      <div class="ferramentas">
+        <input id="busca-emprestimos" type="search" placeholder="Buscar por título, autor ou leitor">
+        <select id="filtro-status">
+          <option value="">Todos os status</option>
+          <option value="emprestado">Emprestado</option>
+          <option value="devolvido">Devolvido</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+        <select id="ordenar-emprestimos" aria-label="Ordenar empréstimos">
+          <option value="devolucao">Ordenar: devolução</option>
+          <option value="retirada">Ordenar: retirada</option>
+          <option value="titulo">Ordenar: título</option>
+        </select>
+        <select id="por-pagina-emprestimos" aria-label="Empréstimos por página">
+          <option>5</option><option selected>10</option><option>20</option><option>50</option>
+        </select>
+        <a class="botao-link" id="exportar-emprestimos" href="/api/emprestimos/exportar">Exportar CSV</a>
+      </div>
+      <div id="tabela-emprestimos"></div>
+      <div class="paginação">
+        <button id="anterior-emprestimos" type="button">Anterior</button>
+        <span id="info-emprestimos"></span>
+        <button id="proxima-emprestimos" type="button">Próxima</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

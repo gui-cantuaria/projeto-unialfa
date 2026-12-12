@@ -1,0 +1,6 @@
+{
+  "name": "biblioteca-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tests/rodar.js" }
+}

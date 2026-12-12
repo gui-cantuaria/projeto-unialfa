@@ -1,0 +1,74 @@
+/* Tema branco e preto, foco em legibilidade */
+:root, :root[data-tema="claro"] {
+  color-scheme: light;
+  --fundo: #ffffff; --cartao: #ffffff; --superficie: #f4f4f4;
+  --texto: #111111; --texto-suave: #444444; --borda: #c9c9c9;
+  --destaque: #111111; --sobre-destaque: #ffffff; --foco: #111111;
+  --ok: #146c2e; --alerta: #8a5a00; --erro: #b00020;
+}
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #0a0a0a; --cartao: #141414; --superficie: #1e1e1e;
+  --texto: #f5f5f5; --texto-suave: #c8c8c8; --borda: #3a3a3a;
+  --destaque: #f5f5f5; --sobre-destaque: #0a0a0a; --foco: #ffffff;
+  --ok: #5fd68a; --alerta: #ffcf6b; --erro: #ff8a94;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 1180px; padding: 28px 18px 56px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16.5px; line-height: 1.55;
+  background: var(--fundo); color: var(--texto);
+}
+header { display: flex; justify-content: space-between; align-items: start; gap: 16px; flex-wrap: wrap; }
+header h1 { margin: 0; font-size: 2.1rem; letter-spacing: -.02em; }
+header p { margin: 4px 0 0; color: var(--texto-suave); }
+button, .botao-link {
+  cursor: pointer; border: 1.5px solid var(--texto); background: var(--cartao); color: var(--texto);
+  border-radius: 10px; padding: 10px 16px; font: inherit; font-size: .95rem; font-weight: 600;
+  text-decoration: none; display: inline-block;
+}
+button:hover, .botao-link:hover { background: var(--superficie); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--foco); outline-offset: 2px;
+}
+.abas { display: flex; gap: 10px; margin: 22px 0 16px; }
+.abas button.ativa, form button[type="submit"] { background: var(--destaque); color: var(--sobre-destaque); }
+.painel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.indicador { background: var(--cartao); border: 1.5px solid var(--borda); border-radius: 14px; padding: 16px; }
+.indicador strong { display: block; font-size: 1.9rem; line-height: 1.1; }
+.indicador span { color: var(--texto-suave); font-size: .92rem; }
+.indicador.atraso strong { color: var(--erro); }
+section { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: start; }
+section[hidden] { display: none; }
+form, .lista { background: var(--cartao); border: 1.5px solid var(--borda); border-radius: 14px; padding: 20px; }
+form { display: grid; gap: 14px; }
+form h2 { margin: 0; font-size: 1.15rem; }
+label { display: grid; gap: 6px; font-size: .95rem; font-weight: 600; }
+input, select, textarea {
+  width: 100%; padding: 11px 12px; border: 1.5px solid var(--borda); border-radius: 10px;
+  background: var(--fundo); color: var(--texto); font: inherit; font-size: 1rem; font-weight: 400;
+}
+.acoes, .ferramentas, .paginacao { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ferramentas { margin-bottom: 16px; }
+.ferramentas input { flex: 1; min-width: 190px; }
+.ferramentas select { width: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--borda); vertical-align: top; }
+th { font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-suave); }
+tbody tr:nth-child(even) { background: var(--superficie); }
+.paginacao { justify-content: space-between; margin-top: 16px; }
+#mensagem { min-height: 1.5em; font-weight: 700; }
+#mensagem.erro { color: var(--erro); }
+#mensagem.sucesso { color: var(--ok); }
+.selo { display: inline-block; border: 1.5px solid currentColor; border-radius: 999px; padding: 2px 10px; font-size: .85rem; font-weight: 700; }
+.selo.emprestado { color: var(--alerta); }
+.selo.devolvido { color: var(--ok); }
+.selo.cancelado { color: var(--texto-suave); }
+.selo.atrasado { color: var(--erro); }
+@media (max-width: 860px) {
+  section { grid-template-columns: 1fr; }
+  .painel { grid-template-columns: repeat(2, 1fr); }
+  table { font-size: .9rem; }
+  th, td { padding: 9px 6px; }
+}
