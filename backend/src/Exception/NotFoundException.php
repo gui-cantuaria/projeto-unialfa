@@ -5,6 +5,6 @@ final class NotFoundException extends HttpException
 {
     public function __construct(string $recurso = 'Registro')
     {
-        parent::__construct(404, 'not_found', "{$recurso} nao encontrado.");
+        parent::__construct(404, 'not_found', "{$recurso} não encontrado.");
     }
 }

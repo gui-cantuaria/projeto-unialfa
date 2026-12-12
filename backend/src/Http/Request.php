@@ -27,7 +27,7 @@ final class Request
             $bruto = file_get_contents('php://input') ?: '';
             $decodificado = json_decode($bruto, true);
             if (!is_array($decodificado)) {
-                throw new HttpException(400, 'invalid_json', 'O corpo da requisicao nao e um JSON valido.');
+                throw new HttpException(400, 'invalid_json', 'O corpo da requisição não é um JSON válido.');
             }
             $corpo = $decodificado;
         }

@@ -26,8 +26,8 @@ final class Router
             }
         }
         if ($caminhoExiste) {
-            throw new HttpException(405, 'method_not_allowed', 'Metodo nao permitido para esta rota.');
+            throw new HttpException(405, 'method_not_allowed', 'Método não permitido para esta rota.');
         }
-        throw new HttpException(404, 'not_found', 'Rota nao encontrada.');
+        throw new HttpException(404, 'not_found', 'Rota não encontrada.');
     }
 }

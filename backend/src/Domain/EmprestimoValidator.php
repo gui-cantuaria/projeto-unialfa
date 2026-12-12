@@ -23,40 +23,40 @@ final class EmprestimoValidator
             $erros['leitor_id'] = 'Selecione o leitor.';
         }
         if (mb_strlen($titulo) < 2 || mb_strlen($titulo) > 160) {
-            $erros['titulo'] = 'Informe o titulo do livro (ate 160 caracteres).';
+            $erros['titulo'] = 'Informe o título do livro (até 160 caracteres).';
         }
         if (mb_strlen($autor) < 2 || mb_strlen($autor) > 120) {
-            $erros['autor'] = 'Informe o autor do livro (ate 120 caracteres).';
+            $erros['autor'] = 'Informe o autor do livro (até 120 caracteres).';
         }
         $dRetirada = DateTimeImmutable::createFromFormat('!Y-m-d', $retirada);
         $dDevolucao = DateTimeImmutable::createFromFormat('!Y-m-d', $devolucao);
         if ($dRetirada === false || $dRetirada->format('Y-m-d') !== $retirada) {
             $erros['data_retirada'] = 'Informe a data de retirada no formato AAAA-MM-DD.';
         } elseif ($status === 'emprestado' && $dRetirada > new DateTimeImmutable('today')) {
-            $erros['data_retirada'] = 'Um emprestimo ativo nao pode comecar no futuro.';
+            $erros['data_retirada'] = 'Um empréstimo ativo não pode começar no futuro.';
         }
         if ($dDevolucao === false || $dDevolucao->format('Y-m-d') !== $devolucao) {
-            $erros['data_devolucao_prevista'] = 'Informe a devolucao prevista no formato AAAA-MM-DD.';
+            $erros['data_devolucao_prevista'] = 'Informe a devolução prevista no formato AAAA-MM-DD.';
         } elseif ($dRetirada !== false && $dDevolucao < $dRetirada) {
-            $erros['data_devolucao_prevista'] = 'A devolucao nao pode ser antes da retirada.';
+            $erros['data_devolucao_prevista'] = 'A devolução não pode ser antes da retirada.';
         } elseif ($dRetirada !== false && $dDevolucao > $dRetirada->modify('+30 days')) {
-            $erros['data_devolucao_prevista'] = 'O prazo maximo do emprestimo e de 30 dias.';
+            $erros['data_devolucao_prevista'] = 'O prazo máximo do empréstimo é de 30 dias.';
         }
         if (!in_array($status, self::STATUS, true)) {
-            $erros['status'] = 'Status invalido.';
+            $erros['status'] = 'Status inválido.';
         }
         if ($devolucaoReal !== '') {
             $dReal = DateTimeImmutable::createFromFormat('!Y-m-d', $devolucaoReal);
             if ($dReal === false || $dReal->format('Y-m-d') !== $devolucaoReal) {
-                $erros['data_devolucao_real'] = 'Informe a devolucao real no formato AAAA-MM-DD.';
+                $erros['data_devolucao_real'] = 'Informe a devolução real no formato AAAA-MM-DD.';
             } elseif ($dRetirada !== false && $dReal < $dRetirada) {
-                $erros['data_devolucao_real'] = 'A devolucao real nao pode ser antes da retirada.';
+                $erros['data_devolucao_real'] = 'A devolução real não pode ser antes da retirada.';
             } elseif ($dReal > new DateTimeImmutable('today')) {
-                $erros['data_devolucao_real'] = 'A devolucao real nao pode estar no futuro.';
+                $erros['data_devolucao_real'] = 'A devolução real não pode estar no futuro.';
             }
         }
         if (mb_strlen($observacoes) > 500) {
-            $erros['observacoes'] = 'Observacoes devem ter ate 500 caracteres.';
+            $erros['observacoes'] = 'Observações devem ter até 500 caracteres.';
         }
 
         return new ValidationResult([

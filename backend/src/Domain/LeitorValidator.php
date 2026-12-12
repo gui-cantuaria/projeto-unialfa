@@ -22,22 +22,22 @@ final class LeitorValidator
         }
         $cpf = Cpf::de($cpfBruto);
         if ($cpf === null) {
-            $erros['cpf'] = 'Informe um CPF valido.';
+            $erros['cpf'] = 'Informe um CPF válido.';
         }
         $data = DateTimeImmutable::createFromFormat('!Y-m-d', $nascimento);
         if ($data === false || $data->format('Y-m-d') !== $nascimento) {
             $erros['data_nascimento'] = 'Informe a data no formato AAAA-MM-DD.';
         } elseif ($data > new DateTimeImmutable('today')) {
-            $erros['data_nascimento'] = 'A data de nascimento nao pode estar no futuro.';
+            $erros['data_nascimento'] = 'A data de nascimento não pode estar no futuro.';
         } elseif ($data < new DateTimeImmutable('-120 years')) {
             $erros['data_nascimento'] = 'A data de nascimento indica mais de 120 anos.';
         }
         $ddd = (int) substr($telefone, 0, 2);
         if (!in_array($ddd, self::DDDS, true) || strlen($telefone) !== 11 || $telefone[2] !== '9') {
-            $erros['telefone'] = 'Informe um celular valido com DDD, comecando com 9.';
+            $erros['telefone'] = 'Informe um celular válido com DDD, começando com 9.';
         }
         if ($email !== '' && (mb_strlen($email) > 160 || filter_var($email, FILTER_VALIDATE_EMAIL) === false)) {
-            $erros['email'] = 'Informe um e-mail valido ou deixe em branco.';
+            $erros['email'] = 'Informe um e-mail válido ou deixe em branco.';
         }
         if (mb_strlen($cidade) < 2 || mb_strlen($cidade) > 80 || preg_match("/^[\p{L}][\p{L} .'-]*$/u", $cidade) !== 1) {
             $erros['cidade'] = 'Informe a cidade.';

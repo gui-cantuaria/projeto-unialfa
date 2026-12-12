@@ -19,7 +19,7 @@ final class ErrorHandler
         if ($e instanceof PDOException && (string) $e->getCode() === '23505') {
             return new Response(409, ['error' => [
                 'code' => 'conflict',
-                'message' => 'Ja existe um registro com esses dados unicos.',
+                'message' => 'Já existe um registro com esses dados únicos.',
                 'fields' => (object) [],
             ]]);
         }

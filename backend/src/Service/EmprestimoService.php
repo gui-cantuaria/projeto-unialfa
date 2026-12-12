@@ -24,19 +24,19 @@ final class EmprestimoService
         if (isset($query['leitor_id']) && $query['leitor_id'] !== '') {
             $leitorId = filter_var($query['leitor_id'], FILTER_VALIDATE_INT);
             if ($leitorId === false || $leitorId < 1) {
-                throw new HttpException(400, 'invalid_query', 'leitor_id invalido.');
+                throw new HttpException(400, 'invalid_query', 'leitor_id inválido.');
             }
         }
         $status = isset($query['status']) && $query['status'] !== '' ? (string) $query['status'] : null;
         if ($status !== null && !in_array($status, EmprestimoValidator::STATUS, true)) {
-            throw new HttpException(400, 'invalid_query', 'status invalido.');
+            throw new HttpException(400, 'invalid_query', 'status inválido.');
         }
         return $this->emprestimos->listar($p, $leitorId, $status);
     }
 
     public function buscar(int $id): array
     {
-        return $this->emprestimos->buscarPorId($id) ?? throw new NotFoundException('Emprestimo');
+        return $this->emprestimos->buscarPorId($id) ?? throw new NotFoundException('Empréstimo');
     }
 
     public function criar(array $entrada): array
@@ -66,7 +66,7 @@ final class EmprestimoService
         }
         $dados = $resultado->dados;
         if ($this->leitores->buscarPorId($dados['leitor_id']) === null) {
-            throw new ValidationException(['leitor_id' => 'Leitor nao encontrado.']);
+            throw new ValidationException(['leitor_id' => 'Leitor não encontrado.']);
         }
         if ($dados['status'] === 'emprestado'
             && $this->emprestimos->existeAtivoDoTitulo($dados['leitor_id'], $dados['titulo'], $ignorarId)) {
@@ -91,12 +91,12 @@ final class EmprestimoService
         if (isset($query['leitor_id']) && $query['leitor_id'] !== '') {
             $leitorId = filter_var($query['leitor_id'], FILTER_VALIDATE_INT);
             if ($leitorId === false || $leitorId < 1) {
-                throw new HttpException(400, 'invalid_query', 'leitor_id invalido.');
+                throw new HttpException(400, 'invalid_query', 'leitor_id inválido.');
             }
         }
         $status = isset($query['status']) && $query['status'] !== '' ? (string) $query['status'] : null;
         if ($status !== null && !in_array($status, EmprestimoValidator::STATUS, true)) {
-            throw new HttpException(400, 'invalid_query', 'status invalido.');
+            throw new HttpException(400, 'invalid_query', 'status inválido.');
         }
         return $this->emprestimos->exportar($paginacao->busca, $leitorId, $status);
     }

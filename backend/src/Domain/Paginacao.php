@@ -19,12 +19,12 @@ final class Paginacao
         $porPagina = filter_var($query['por_pagina'] ?? 10, FILTER_VALIDATE_INT);
         $busca = trim((string) ($query['busca'] ?? ''));
         if ($pagina === false || $pagina < 1 || $porPagina === false || $porPagina < 1 || $porPagina > 100 || mb_strlen($busca) > 60) {
-            throw new HttpException(400, 'invalid_query', 'Parametros de listagem invalidos. pagina >= 1, por_pagina entre 1 e 100 e busca com ate 60 caracteres.');
+            throw new HttpException(400, 'invalid_query', 'Parâmetros de listagem inválidos. pagina >= 1, por_pagina entre 1 e 100 e busca com até 60 caracteres.');
         }
         $ordenar = trim((string) ($query['ordenar'] ?? ''));
         $direcao = strtolower(trim((string) ($query['direcao'] ?? 'asc')));
         if (!in_array($direcao, ['asc', 'desc'], true) || preg_match('/^[a-z_]*$/', $ordenar) !== 1) {
-            throw new HttpException(400, 'invalid_query', 'Parametros de ordenacao invalidos.');
+            throw new HttpException(400, 'invalid_query', 'Parâmetros de ordenação inválidos.');
         }
         return new self($pagina, $porPagina, $busca, $ordenar, $direcao);
     }

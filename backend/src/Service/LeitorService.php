@@ -52,7 +52,7 @@ final class LeitorService
     {
         $this->buscar($id);
         if ($this->leitores->contarEmprestimos($id) > 0) {
-            throw new ConflictException('Este leitor possui emprestimos e nao pode ser excluido.');
+            throw new ConflictException('Este leitor possui empréstimos e não pode ser excluído.');
         }
         $this->leitores->excluir($id);
     }
@@ -69,7 +69,7 @@ final class LeitorService
         }
         $existente = $this->leitores->buscarPorEmail($email);
         if ($existente !== null && (int) $existente['id'] !== $ignorarId) {
-            throw new ConflictException('Ja existe um leitor com este e-mail.', ['email' => 'E-mail ja cadastrado.']);
+            throw new ConflictException('Já existe um leitor com este e-mail.', ['email' => 'E-mail já cadastrado.']);
         }
     }
 
@@ -77,7 +77,7 @@ final class LeitorService
     {
         $existente = $this->leitores->buscarPorCpf($cpf);
         if ($existente !== null && (int) $existente['id'] !== $ignorarId) {
-            throw new ConflictException('Ja existe um leitor com este CPF.', ['cpf' => 'CPF ja cadastrado.']);
+            throw new ConflictException('Já existe um leitor com este CPF.', ['cpf' => 'CPF já cadastrado.']);
         }
     }
 }
