@@ -4,13 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Biblioteca — Leitores e Empréstimos</title>
+  <meta name="description" content="Cadastro de leitores e controle de empréstimos de uma biblioteca pequena.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header>
-    <div>
-      <h1>Biblioteca</h1>
-      <p>Cadastro de leitores e controle de empréstimos de livros.</p>
+    <div class="marca">
+      <svg class="marca-icone" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 10c-4-3.2-9-4.5-15-4.5v31c6 0 11 1.3 15 4.5 4-3.2 9-4.5 15-4.5v-31c-6 0-11 1.3-15 4.5Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 10v31" stroke="currentColor" stroke-width="3"/></svg>
+      <div>
+        <h1>Biblioteca</h1>
+        <p>Leitores, empréstimos e prazos em um só lugar.</p>
+      </div>
     </div>
     <button id="alternar-tema" type="button" aria-pressed="false">Tema escuro</button>
   </header>
@@ -22,6 +27,11 @@
     <div class="indicador"><strong id="ind-vencendo">–</strong><span>Vencem em até 7 dias</span></div>
   </div>
 
+  <aside class="vencimentos" aria-label="Próximos vencimentos">
+    <h2>Próximos vencimentos</h2>
+    <ul id="lista-vencimentos"><li>Nenhum empréstimo ativo no momento.</li></ul>
+  </aside>
+
   <nav class="abas">
     <button id="aba-leitores" class="ativa" type="button">Leitores</button>
     <button id="aba-emprestimos" type="button">Empréstimos</button>
@@ -31,7 +41,7 @@
 
   <section id="painel-leitores">
     <form id="form-leitor">
-      <h2 id="título-form-leitor">Novo leitor</h2>
+      <h2 id="titulo-form-leitor">Novo leitor</h2>
       <label>Nome completo <input name="nome" required maxlength="120" placeholder="Maria da Silva"></label>
       <label>CPF <input name="cpf" required inputmode="numeric" placeholder="000.000.000-00"></label>
       <label>Data de nascimento <input name="data_nascimento" type="date" required></label>
@@ -58,7 +68,7 @@
         <a class="botao-link" id="exportar-leitores" href="/api/leitores/exportar">Exportar CSV</a>
       </div>
       <div id="tabela-leitores"></div>
-      <div class="paginação">
+      <div class="paginacao">
         <button id="anterior-leitores" type="button">Anterior</button>
         <span id="info-leitores"></span>
         <button id="proxima-leitores" type="button">Próxima</button>
@@ -68,12 +78,12 @@
 
   <section id="painel-emprestimos" hidden>
     <form id="form-emprestimo">
-      <h2 id="título-form-emprestimo">Novo empréstimo</h2>
+      <h2 id="titulo-form-emprestimo">Novo empréstimo</h2>
       <label>Leitor <select name="leitor_id" id="select-leitor" required></select></label>
-      <label>Título do livro <input name="título" required maxlength="160" placeholder="Dom Casmurro"></label>
+      <label>Título do livro <input name="titulo" required maxlength="160" placeholder="Dom Casmurro"></label>
       <label>Autor <input name="autor" required maxlength="120" placeholder="Machado de Assis"></label>
       <label>Data de retirada <input name="data_retirada" type="date" required></label>
-      <label>Devolução prevista <input name="data_devolução_prevista" type="date" required></label>
+      <label>Devolução prevista <input name="data_devolucao_prevista" type="date" required></label>
       <label>Status
         <select name="status">
           <option value="emprestado">Emprestado</option>
@@ -81,7 +91,7 @@
           <option value="cancelado">Cancelado</option>
         </select>
       </label>
-      <label>Observações <textarea name="observações" maxlength="500" rows="3"></textarea></label>
+      <label>Observações <textarea name="observacoes" maxlength="500" rows="3"></textarea></label>
       <div class="acoes">
         <button type="submit">Salvar empréstimo</button>
         <button type="button" id="cancelar-emprestimo" hidden>Cancelar edição</button>
@@ -108,13 +118,25 @@
         <a class="botao-link" id="exportar-emprestimos" href="/api/emprestimos/exportar">Exportar CSV</a>
       </div>
       <div id="tabela-emprestimos"></div>
-      <div class="paginação">
+      <div class="paginacao">
         <button id="anterior-emprestimos" type="button">Anterior</button>
         <span id="info-emprestimos"></span>
         <button id="proxima-emprestimos" type="button">Próxima</button>
       </div>
     </div>
   </section>
+
+  <footer>
+    <p>Projeto de Programação Web · PHP, PostgreSQL e Docker · Use apenas dados fictícios.</p>
+  </footer>
+
+  <dialog id="confirmar">
+    <p id="confirmar-texto"></p>
+    <div class="acoes">
+      <button type="button" id="confirmar-sim">Excluir</button>
+      <button type="button" id="confirmar-nao">Cancelar</button>
+    </div>
+  </dialog>
 
   <script type="module" src="js/app.js"></script>
 </body>

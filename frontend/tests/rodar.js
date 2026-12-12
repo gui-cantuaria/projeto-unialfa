@@ -1,5 +1,6 @@
 import { cpfValido, mascaraCpf, mascaraTelefone, validarLeitor, validarEmprestimo } from '../public/js/validadores.js';
 import { temaInicial } from '../public/js/tema.js';
+import { hojeISO, somarDias, formatarData } from '../public/js/datas.js';
 
 let casos = 0;
 let falhas = 0;
@@ -23,6 +24,11 @@ afirmar(temaInicial('escuro', false) === 'escuro', 'tema salvo escuro e respeita
 afirmar(temaInicial('claro', true) === 'claro', 'tema salvo claro vence a preferencia do sistema');
 afirmar(temaInicial(null, true) === 'escuro', 'sem tema salvo, segue o sistema escuro');
 afirmar(temaInicial(null, false) === 'claro', 'sem tema salvo, segue o sistema claro');
+
+afirmar(somarDias('2026-12-11', 14) === '2026-12-25', 'somar 14 dias para devolucao padrao');
+afirmar(somarDias('2026-12-28', 7) === '2027-01-04', 'renovacao atravessa o ano');
+afirmar(formatarData('2026-12-25') === '25/12/2026', 'data exibida em dd/mm/aaaa');
+afirmar(hojeISO(new Date(2026, 0, 5)) === '2026-01-05', 'hoje em ISO com zeros');
 
 console.log(`\n${casos} casos, ${falhas} falha(s)`);
 process.exit(falhas === 0 ? 0 : 1);

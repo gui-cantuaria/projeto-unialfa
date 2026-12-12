@@ -72,3 +72,28 @@ tbody tr:nth-child(even) { background: var(--superficie); }
   table { font-size: .9rem; }
   th, td { padding: 9px 6px; }
 }
+
+.marca { display: flex; gap: 14px; align-items: center; }
+.marca-icone { width: 46px; height: 46px; flex: none; }
+header h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; }
+.vencimentos { border: 1.5px solid var(--borda); border-radius: 14px; padding: 14px 18px; margin-bottom: 6px; }
+.vencimentos h2 { margin: 0 0 8px; font-size: 1rem; }
+.vencimentos ul { margin: 0; padding-left: 18px; color: var(--texto-suave); }
+.vencimentos strong { color: var(--texto); }
+.vencimentos .atrasado { color: var(--erro); font-weight: 700; }
+td .acoes-linha { display: flex; gap: 6px; flex-wrap: wrap; }
+td button { padding: 6px 10px; font-size: .88rem; border-radius: 8px; }
+.vazio { color: var(--texto-suave); padding: 18px 4px; }
+#mensagem { position: sticky; top: 10px; z-index: 5; }
+#mensagem:not(:empty) { background: var(--cartao); border: 1.5px solid var(--borda); border-radius: 10px; padding: 10px 14px; }
+dialog { border: 1.5px solid var(--borda); border-radius: 14px; background: var(--cartao); color: var(--texto); padding: 22px; max-width: 380px; }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+#confirmar-sim { background: var(--erro); border-color: var(--erro); color: #fff; }
+footer { margin-top: 34px; color: var(--texto-suave); font-size: .9rem; border-top: 1px solid var(--borda); padding-top: 14px; }
+button:disabled { opacity: .55; cursor: wait; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+@media print {
+  .abas, form, .ferramentas, .paginacao, #alternar-tema, footer { display: none !important; }
+  section { grid-template-columns: 1fr; }
+  body { max-width: none; }
+}

@@ -28,11 +28,11 @@ export function mascaraTelefone(valor) {
 export function validarLeitor(dados) {
   const erros = {};
   if (!dados.nome || dados.nome.trim().split(/\s+/).length < 2) erros.nome = 'Informe nome e sobrenome.';
-  if (!cpfValido(dados.cpf)) erros.cpf = 'Informe um CPF valido.';
+  if (!cpfValido(dados.cpf)) erros.cpf = 'Informe um CPF válido.';
   if (!dados.data_nascimento) erros.data_nascimento = 'Informe a data de nascimento.';
   const tel = somenteDigitos(dados.telefone);
   if (tel.length !== 11 || tel[2] !== '9') erros.telefone = 'Informe um celular com DDD comecando com 9.';
-  if (dados.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dados.email)) erros.email = 'Informe um e-mail valido.';
+  if (dados.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dados.email)) erros.email = 'Informe um e-mail válido.';
   if (!dados.cidade || dados.cidade.trim().length < 2) erros.cidade = 'Informe a cidade.';
   return erros;
 }
@@ -43,9 +43,9 @@ export function validarEmprestimo(dados) {
   if (!dados.titulo?.trim()) erros.titulo = 'Informe o titulo.';
   if (!dados.autor?.trim()) erros.autor = 'Informe o autor.';
   if (!dados.data_retirada) erros.data_retirada = 'Informe a retirada.';
-  if (!dados.data_devolucao_prevista) erros.data_devolucao_prevista = 'Informe a devolucao prevista.';
+  if (!dados.data_devolucao_prevista) erros.data_devolucao_prevista = 'Informe a devolução prevista.';
   if (dados.data_retirada && dados.data_devolucao_prevista && dados.data_devolucao_prevista < dados.data_retirada) {
-    erros.data_devolucao_prevista = 'A devolucao nao pode ser antes da retirada.';
+    erros.data_devolucao_prevista = 'A devolução não pode ser antes da retirada.';
   }
   return erros;
 }
