@@ -92,6 +92,28 @@ scripts/    teste rápido e dados de exemplo
 docker-compose.yml
 ```
 
+## Onde cada requisito está
+
+| Requisito | Como foi atendido |
+| --- | --- |
+| Duas entidades relacionadas | Leitores e empréstimos, com chave estrangeira |
+| CRUD completo | Cadastrar, listar, editar e excluir nas duas abas |
+| Máscaras e validações | CPF, celular, datas e prazos na tela, na API e no banco |
+| Busca e paginação | Busca sem acento e páginas calculadas no servidor |
+| Segundo formulário | Empréstimo ligado ao leitor, com status e devolução |
+| Banco relacional | PostgreSQL com restrições, índices e busca sem acento |
+| Docker | Um comando sobe tela, API e banco |
+| Testes | Unidade, integração e frontend, rodáveis pelo Docker |
+
+## Roteiro rápido de apresentação
+
+1. Suba o sistema e rode `scripts/dados-exemplo.ps1` para ter dados na tela.
+2. Mostre o painel: ativos, atrasados e próximos vencimentos.
+3. Cadastre um leitor com CPF inválido e mostre a validação.
+4. Registre um empréstimo, renove o prazo e depois devolva pelo botão da lista.
+5. Busque sem acento, ordene, pagine e exporte o CSV.
+6. Alterne o tema claro e escuro e mostre os testes passando.
+
 ## Limitações
 
 Projeto acadêmico: não tem login nem HTTPS. Use somente dados fictícios,
